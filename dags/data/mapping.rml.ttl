@@ -1,0 +1,595 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix rml: <http://semweb.mmlab.be/ns/rml#> .
+@prefix ql: <http://semweb.mmlab.be/ns/ql#> .
+@prefix ontriscal: <http://ontriscal#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://ontriscal#> .
+
+# ==========================================
+# 1. MAPEAMENTO DO PACIENTE (SUJEITO PRINCIPAL)
+# ==========================================
+<#PatientMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#Patient/{id_case}" ;
+        rr:class ontriscal:Patient
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "User" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#Acceptance/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#Anxiety/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#AutomaticThinking/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#AvoidanceOfThreateningSignsOrSituations/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#BehaviorAspects/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#CognitiveDistortion/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#CognitiveRestructuring/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#ContextualAspect/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#CopingStrategies/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#CoreBelief/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#DecisionMaking/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#Devaluation/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#DiaphragmaticBreathing/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#EmotionalAspects/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#EmotionRegulation/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#EvidenceAnalysis/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#Excited/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#ExposureTechniques/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#Generalization/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#Helplessness/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#IntermediateBelief/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#MaximizationOfTheNegative/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#MindReading/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#Perfectionism/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#PredictionOfTheFuture/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#ProblemSolving/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#Psychoeducation/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#RecordingDysfunctionalThoughts/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#Rules/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#Sadness/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#SituationalAspects/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#Sleep/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#SocialSkillsTechniques/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#SocialVulnerability/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#SocraticQuestioning/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#SwitchingRoles/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#TherapeuticAction/{id_case}" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ontriscal:patientHasClinicalData ;
+        rr:objectMap [ rr:template "http://ontriscal#Validation/{id_case}" ; rr:termType rr:IRI ]
+    ] .
+
+# ==========================================
+# 2. MAPEAMENTO DAS VARIÁVEIS CLÍNICAS
+# ==========================================
+
+<#AcceptanceMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#Acceptance/{id_case}" ;
+        rr:class ontriscal:Acceptance
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "Acceptance" ]
+    ] .
+
+<#AnxietyMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#Anxiety/{id_case}" ;
+        rr:class ontriscal:Anxiety
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "Anxiety" ]
+    ] .
+
+<#AutomaticThinkingMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#AutomaticThinking/{id_case}" ;
+        rr:class ontriscal:AutomaticThinking
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "AutomaticThinking" ]
+    ] .
+
+<#AvoidanceOfThreateningSignsOrSituationsMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#AvoidanceOfThreateningSignsOrSituations/{id_case}" ;
+        rr:class ontriscal:AvoidanceOfThreateningSignsOrSituations
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "AvoidanceOfThreateningSignsOrSituations" ]
+    ] .
+
+<#BehaviorAspectsMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#BehaviorAspects/{id_case}" ;
+        rr:class ontriscal:BehaviorAspect
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "BehaviorAspects" ]
+    ] .
+
+<#CognitiveDistortionMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#CognitiveDistortion/{id_case}" ;
+        rr:class ontriscal:CognitiveDistortion
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "CognitiveDistortion" ]
+    ] .
+
+<#CognitiveRestructuringMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#CognitiveRestructuring/{id_case}" ;
+        rr:class ontriscal:CognitiveRestructuring
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "CognitiveRestructuring" ]
+    ] .
+
+<#ContextualAspectMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#ContextualAspect/{id_case}" ;
+        rr:class ontriscal:ContextualAspect
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "ContextualAspect" ]
+    ] .
+
+<#CopingStrategiesMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#CopingStrategies/{id_case}" ;
+        rr:class ontriscal:CopingStrategies
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "CopingStrategies" ]
+    ] .
+
+<#CoreBeliefMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#CoreBelief/{id_case}" ;
+        rr:class ontriscal:CoreBelief
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "CoreBelief" ]
+    ] .
+
+<#DecisionMakingMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#DecisionMaking/{id_case}" ;
+        rr:class ontriscal:DecisionMaking
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "DecisionMaking" ]
+    ] .
+
+<#DevaluationMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#Devaluation/{id_case}" ;
+        rr:class ontriscal:Devaluation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "Devaluation" ]
+    ] .
+
+<#DiaphragmaticBreathingMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#DiaphragmaticBreathing/{id_case}" ;
+        rr:class ontriscal:DiaphragmaticBreathing
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "DiaphragmaticBreathing" ]
+    ] .
+
+<#EmotionalAspectsMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#EmotionalAspects/{id_case}" ;
+        rr:class ontriscal:EmotionalAspect
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "EmotionalAspects" ]
+    ] .
+
+<#EmotionRegulationMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#EmotionRegulation/{id_case}" ;
+        rr:class ontriscal:EmotionRegulation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "EmotionRegulation" ]
+    ] .
+
+<#EvidenceAnalysisMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#EvidenceAnalysis/{id_case}" ;
+        rr:class ontriscal:EvidenceAnalysis
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "EvidenceAnalysis" ]
+    ] .
+
+<#ExcitedMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#Excited/{id_case}" ;
+        rr:class ontriscal:Excited
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "Excited" ]
+    ] .
+
+<#ExposureTechniquesMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#ExposureTechniques/{id_case}" ;
+        rr:class ontriscal:ExposureTechniques
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "ExposureTechniques" ]
+    ] .
+
+<#GeneralizationMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#Generalization/{id_case}" ;
+        rr:class ontriscal:Generalization
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "Generalization" ]
+    ] .
+
+<#HelplessnessMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#Helplessness/{id_case}" ;
+        rr:class ontriscal:Helplessness
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "Helplessness" ]
+    ] .
+
+<#IntermediateBeliefMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#IntermediateBelief/{id_case}" ;
+        rr:class ontriscal:IntermediateBelief
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "IntermediateBelief" ]
+    ] .
+
+<#MaximizationOfTheNegativeMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#MaximizationOfTheNegative/{id_case}" ;
+        rr:class ontriscal:MaximizationOfTheNegative
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "MaximizationOfTheNegative" ]
+    ] .
+
+<#MindReadingMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#MindReading/{id_case}" ;
+        rr:class ontriscal:MindReading
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "MindReading" ]
+    ] .
+
+<#PerfectionismMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#Perfectionism/{id_case}" ;
+        rr:class ontriscal:Perfectionism
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "Perfectionism" ]
+    ] .
+
+<#PredictionOfTheFutureMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#PredictionOfTheFuture/{id_case}" ;
+        rr:class ontriscal:PredictionOfTheFuture
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "PredictionOfTheFuture" ]
+    ] .
+
+<#ProblemSolvingMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#ProblemSolving/{id_case}" ;
+        rr:class ontriscal:ProblemSolving
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "ProblemSolving" ]
+    ] .
+
+<#PsychoeducationMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#Psychoeducation/{id_case}" ;
+        rr:class ontriscal:Psychoeducation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "Psychoeducation" ]
+    ] .
+
+<#RecordingDysfunctionalThoughtsMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#RecordingDysfunctionalThoughts/{id_case}" ;
+        rr:class ontriscal:RecordingDysfunctionalThoughts
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "RecordingDysfunctionalThoughts" ]
+    ] .
+
+<#RulesMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#Rules/{id_case}" ;
+        rr:class ontriscal:Rules
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "Rules" ]
+    ] .
+
+<#SadnessMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#Sadness/{id_case}" ;
+        rr:class ontriscal:Sadness
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "Sadness" ]
+    ] .
+
+<#SituationalAspectsMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#SituationalAspects/{id_case}" ;
+        rr:class ontriscal:ContextualAspect
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "SituationalAspects" ]
+    ] .
+
+<#SleepMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#Sleep/{id_case}" ;
+        rr:class ontriscal:Sleep
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "Sleep" ]
+    ] .
+
+<#SocialSkillsTechniquesMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#SocialSkillsTechniques/{id_case}" ;
+        rr:class ontriscal:SocialSkillsTechniques
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "SocialSkillsTechniques" ]
+    ] .
+
+<#SocialVulnerabilityMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#SocialVulnerability/{id_case}" ;
+        rr:class ontriscal:SocialVulnerability
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "SocialVulnerability" ]
+    ] .
+
+<#SocraticQuestioningMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#SocraticQuestioning/{id_case}" ;
+        rr:class ontriscal:SocraticQuestioning
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "SocraticQuestioning" ]
+    ] .
+
+<#SwitchingRolesMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#SwitchingRoles/{id_case}" ;
+        rr:class ontriscal:SwitchingRoles
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "SwitchingRoles" ]
+    ] .
+
+<#TherapeuticActionMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#TherapeuticAction/{id_case}" ;
+        rr:class ontriscal:TherapeuticAction
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "TherapeuticAction" ]
+    ] .
+
+<#ValidationMap> a rr:TriplesMap ;
+    rml:logicalSource [ rml:source "Dados_Sinteticos.csv" ; rml:referenceFormulation ql:CSV ] ;
+    rr:subjectMap [
+        rr:template "http://ontriscal#Validation/{id_case}" ;
+        rr:class ontriscal:Validation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "Validation" ]
+    ] .
+

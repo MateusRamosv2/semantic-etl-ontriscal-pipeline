@@ -1,0 +1,8 @@
+.env
+logs/
+config/
+plugins/
+__pycache__/
+*.pyc
+*arqseguranca*
+dags/data/grafo_saida.ttl
