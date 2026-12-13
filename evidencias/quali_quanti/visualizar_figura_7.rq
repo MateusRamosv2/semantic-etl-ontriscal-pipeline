@@ -1,0 +1,24 @@
+PREFIX ontriscal: <http://ontriscal#>
+PREFIX sim: <https://example.org/tcc/simulacao#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?pac ontriscal:patientHasClinicalData ?pensamento .
+  ?pensamento rdfs:label ?relato .
+  ?pac sim:temObservacaoSemanal ?observacao .
+  ?observacao sim:diasComPensamentoRegistrado ?diasPensamento ;
+              sim:diasComEsquivaRegistrada ?diasEsquiva .
+}
+WHERE {
+  GRAPH <urn:tcc:ontriscal:quali-quanti:6bd83d3b05360cb7e3a68778b7bd5423b1ee18470bfb3ebb3dabbd49d436693e> {
+    VALUES ?pac { <http://ontriscal#Patient/1> }
+    VALUES ?pensamento { <http://ontriscal#AutomaticThinking/1> }
+    VALUES ?relato { "Ela vai me criticar/punir" }
+    ?pac ontriscal:patientHasClinicalData ?pensamento ;
+         sim:temObservacaoSemanal ?observacao .
+    ?pensamento rdfs:label ?relato .
+    ?observacao sim:semana 1 ;
+                sim:diasComPensamentoRegistrado ?diasPensamento ;
+                sim:diasComEsquivaRegistrada ?diasEsquiva .
+  }
+}

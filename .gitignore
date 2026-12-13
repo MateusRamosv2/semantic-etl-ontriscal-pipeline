@@ -6,3 +6,4 @@ __pycache__/
 *.pyc
 *arqseguranca*
 dags/data/grafo_saida.ttl
+dags/data/execucoes_quali_quanti/

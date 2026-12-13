@@ -1,0 +1,10 @@
+{
+  "run_id": "manual__2026-12-13T15:42:52.918758+00:00",
+  "conferido_em_utc": "2026-12-13T15:43:18.673823+00:00",
+  "repositorio": "ontriscal",
+  "grafo": "urn:tcc:ontriscal:quali-quanti:6bd83d3b05360cb7e3a68778b7bd5423b1ee18470bfb3ebb3dabbd49d436693e",
+  "http_carga": 204,
+  "triplas_no_turtle": 253,
+  "triplas_explicitas_no_grafo": 253,
+  "conjuntos_iguais": true
+}
